@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Payroll Form</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/payroll_form.css">
+</head>
+<body>
+  <!-- Header Logo section -->
+  <header class="header-content headerContainer">
+    <div class="logo-content">
+      <img src="../assets/logo.png" alt="" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <span class="emp-text">EMPLOYEE</span>
+        <span class="emp-text emp-payroll">PAYROLL</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form card container -->
+  <div id="formId" class="form-content">
+    <form class="form" action="#" onsubmit="save(); return false;" onreset="resetForm()">
+      <div class="form-head">Employee Payroll Form</div>
+      
+      <!-- Name Input Row -->
+      <div class="row-content">
+        <label class="label text" for="name">Name</label>
+        <div class="input-container">
+          <input class="input" type="text" id="name" name="name" placeholder="Your name.." required autocomplete="off">
+          <error-output class="text-error" for="name"></error-output>
+        </div>
+      </div>
+
+      <!-- Profile Pic Radio Row -->
+      <div class="row-content">
+        <label class="label text" for="profile">Profile Image</label>
+        <div class="profile-radio-content">
+          <label class="profile-label">
+            <input type="radio" id="profile1" name="profile" value="./assets/profile-images/Ellipse -3.png" required>
+            <img class="profile-img" src="../assets/profile-images/Ellipse -3.png" alt="Avatar 1" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'">
+          </label>
+          <label class="profile-label">
+            <input type="radio" id="profile2" name="profile" value="./assets/profile-images/Ellipse -1.png">
+            <img class="profile-img" src="../assets/profile-images/Ellipse -1.png" alt="Avatar 2" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka'">
+          </label>
+          <label class="profile-label">
+            <input type="radio" id="profile3" name="profile" value="./assets/profile-images/Ellipse -8.png">
+            <img class="profile-img" src="../assets/profile-images/Ellipse -8.png" alt="Avatar 3" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=James'">
+          </label>
+          <label class="profile-label">
+            <input type="radio" id="profile4" name="profile" value="./assets/profile-images/Ellipse -7.png">
+            <img class="profile-img" src="../assets/profile-images/Ellipse -7.png" alt="Avatar 4" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Jack'">
+          </label>
+        </div>
+      </div>
+
+      <!-- Gender Radio Row -->
+      <div class="row-content">
+        <label class="label text" for="gender">Gender</label>
+        <div class="gender-radio-content">
+          <label class="radio-label">
+            <input type="radio" id="male" name="gender" value="male" required>
+            <span class="radio-text">Male</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" id="female" name="gender" value="female">
+            <span class="radio-text">Female</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Department Checkbox Row -->
+      <div class="row-content">
+        <label class="label text" for="department">Department</label>
+        <div class="dept-checkbox-content">
+          <label class="checkbox-label">
+            <input type="checkbox" name="department" value="HR">
+            <span class="checkbox-text">HR</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="department" value="Sales">
+            <span class="checkbox-text">Sales</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="department" value="Finance">
+            <span class="checkbox-text">Finance</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="department" value="Engineer">
+            <span class="checkbox-text">Engineer</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="department" value="Others">
+            <span class="checkbox-text">Others</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Salary Range Row -->
+      <div class="row-content">
+        <label class="label text" for="salary">Salary</label>
+        <div class="salary-range-content">
+          <input type="range" name="salary" id="salary" min="300000" max="500000" step="100" value="400000">
+          <output class="salary-output text" for="salary">400000</output>
+        </div>
+      </div>
+
+      <!-- Start Date Select Dropdowns Row -->
+      <div class="row-content">
+        <label class="label text" for="startDate">Start Date</label>
+        <div class="date-select-content">
+          <select id="day" name="day" required>
+            <option value="" disabled selected>Day</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+            <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+            <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+            <option value="19">19</option><option value="20">20</option><option value="21">21</option>
+            <option value="22">22</option><option value="23">23</option><option value="24">24</option>
+            <option value="25">25</option><option value="26">26</option><option value="27">27</option>
+            <option value="28">28</option><option value="29">29</option><option value="30">30</option>
+            <option value="31">31</option>
+          </select>
+          <select id="month" name="month" required>
+            <option value="" disabled selected>Month</option>
+            <option value="Jan">January</option>
+            <option value="Feb">February</option>
+            <option value="Mar">March</option>
+            <option value="Apr">April</option>
+            <option value="May">May</option>
+            <option value="Jun">June</option>
+            <option value="Jul">July</option>
+            <option value="Aug">August</option>
+            <option value="Sep">September</option>
+            <option value="Oct">October</option>
+            <option value="Nov">November</option>
+            <option value="Dec">December</option>
+          </select>
+          <select id="year" name="year" required>
+            <option value="" disabled selected>Year</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+          <error-output class="date-error" for="startDate"></error-output>
+        </div>
+      </div>
+
+      <!-- Notes Textarea Row -->
+      <div class="row-content">
+        <label class="label text" for="notes">Notes</label>
+        <div class="notes-content">
+          <textarea id="notes" class="input" name="Notes" placeholder="Write employee notes here..." style="height: 100px;"></textarea>
+        </div>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="button-row">
+        <a href="./payroll_form.html" class="reset-button button cancel-button">Cancel</a>
+        <div class="submit-reset">
+          <button type="submit" class="button submit-button" id="submitBtn">Submit</button>
+          <button type="reset" class="reset-button button">Reset</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="../js/EmployeePayrollData.js"></script>
+  <script src="../js/payroll_form.js"></script>
+</body>
+</html>

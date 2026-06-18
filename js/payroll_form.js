@@ -138,3 +138,41 @@ const setTextValue = (id, value) => {
   element.textContent = value;
 }
 
+// UC-5 Reset Form logic
+const resetForm = () => {
+  setValue('#name', '');
+  unsetSelectedValues('[name=profile]');
+  unsetSelectedValues('[name=gender]');
+  unsetSelectedValues('[name=department]');
+  setValue('#salary', '400000');
+  setTextValue('.salary-output', '400000');
+  setValue('#notes', '');
+  setValue('#day', '');
+  setValue('#month', '');
+  setValue('#year', '');
+  
+  // Clear error messages
+  setTextValue('.text-error', '');
+  setTextValue('.date-error', '');
+  
+  // Clear validation styles
+  const nameInput = document.querySelector('#name');
+  if (nameInput) nameInput.parentElement.classList.remove('invalid');
+  
+  const dayInput = document.querySelector('#day');
+  if (dayInput) dayInput.parentElement.classList.remove('invalid');
+}
+
+const unsetSelectedValues = (propertyValue) => {
+  let allItems = document.querySelectorAll(propertyValue);
+  allItems.forEach(item => {
+    item.checked = false;
+  });
+}
+
+const setValue = (id, value) => {
+  const element = document.querySelector(id);
+  if (element) element.value = value;
+}
+
+

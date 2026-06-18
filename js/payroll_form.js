@@ -66,15 +66,29 @@ window.addEventListener('DOMContentLoaded', (event) => {
   year.addEventListener('change', handleDateChange);
 });
 
-// UC-3 Save logic
+// UC-3/UC-4 Save logic
 const save = () => {
   try {
     let employeePayrollData = createEmployeePayroll();
-    alert("Saved Successfully:\n" + employeePayrollData.toString());
+    createAndUpdateStorage(employeePayrollData);
   } catch (e) {
     alert("Validation failed: " + e);
   }
 }
+
+function createAndUpdateStorage(employeePayrollData) {
+  let employeePayrollList = JSON.parse(localStorage.getItem("EmployeePayrollList"));
+
+  if (employeePayrollList !== null) {
+    employeePayrollList.push(employeePayrollData);
+  } else {
+    employeePayrollList = [employeePayrollData];
+  }
+
+  alert("Saved to Local Storage successfully!\nTotal Employees in Storage: " + employeePayrollList.length + "\nList: " + JSON.stringify(employeePayrollList));
+  localStorage.setItem("EmployeePayrollList", JSON.stringify(employeePayrollList));
+}
+
 
 const createEmployeePayroll = () => {
   let employeePayrollData = new EmployeePayrollData();

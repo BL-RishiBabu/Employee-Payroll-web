@@ -43,6 +43,15 @@ class EmployeePayrollData {
 
   get startDate() { return this._startDate; }
   set startDate(startDate) {
+    let now = new Date();
+    if (startDate > now) {
+      throw 'Start Date cannot be a Future Date!';
+    }
+    const diffTime = Math.abs(now - startDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    if (diffDays > 30) {
+      throw 'Start Date is beyond 30 Days!';
+    }
     this._startDate = startDate;
   }
 

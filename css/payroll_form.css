@@ -1,0 +1,375 @@
+/* Modern Theme Configuration using CSS Variables */
+:root {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-color: #f97316; /* Orange/Tomato accent */
+  --accent-hover: #ea580c;
+  --border-color: #334155;
+  --input-bg: #0b0f19;
+  --border-focus: #38bdf8;
+  --success: #10b981;
+  --error: #ef4444;
+
+  --font-header: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 15px rgba(249, 115, 22, 0.15);
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* Header / Logo bar styling */
+.header-content {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
+}
+
+.logo-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.emp-text {
+  font-family: var(--font-header);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.emp-payroll {
+  color: var(--accent-color);
+}
+
+/* Form Card Container */
+.form-content {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 800px;
+  padding: 3rem 2.5rem;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(8px);
+}
+
+.form-head {
+  font-family: var(--font-header);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+/* Form Row layout */
+.row-content {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.label {
+  width: 180px;
+  font-family: var(--font-header);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-top: 0.65rem;
+}
+
+/* Input boxes styling */
+.input-container, .profile-radio-content, .gender-radio-content, .dept-checkbox-content, .salary-range-content, .date-select-content, .notes-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* Profiles Radios layout */
+.profile-radio-content {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.profile-label {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.profile-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.profile-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.profile-label:hover .profile-img {
+  transform: scale(1.08);
+}
+
+.profile-label input[type="radio"]:checked + .profile-img {
+  transform: scale(1.05);
+}
+
+.profile-label:has(input[type="radio"]:checked) {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.2);
+}
+
+/* Gender and Department Inputs layout */
+.gender-radio-content, .dept-checkbox-content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.radio-label, .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.radio-label input[type="radio"], .checkbox-label input[type="checkbox"] {
+  accent-color: var(--accent-color);
+  width: 1.15rem;
+  height: 1.15rem;
+  cursor: pointer;
+}
+
+.radio-text, .checkbox-text {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.radio-label:hover .radio-text, .checkbox-label:hover .checkbox-text {
+  color: var(--text-primary);
+}
+
+/* Range Slider layout */
+.salary-range-content {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.salary-range-content input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.salary-output {
+  background-color: var(--border-color);
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  min-width: 5.5rem;
+  text-align: center;
+}
+
+/* Dropdown selections styling */
+.date-select-content {
+  flex-direction: row;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.date-select-content select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem 0.75rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 110px;
+}
+
+.date-select-content select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+/* Error bubbles positioning */
+error-output, .text-error, .date-error {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--error);
+  margin-top: 0.45rem;
+  font-weight: 500;
+  min-height: 1.25rem;
+}
+
+/* Textarea Notes */
+.notes-content textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Action buttons styling */
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.submit-reset {
+  display: flex;
+  gap: 1rem;
+}
+
+.button {
+  font-family: var(--font-header);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+}
+
+.submit-button {
+  background-color: var(--accent-color);
+  color: white;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.submit-button:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+}
+
+.cancel-button {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.cancel-button:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.reset-button {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 2rem;
+  font-family: var(--font-header);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Active invalid outline class added by JS validation */
+.input-container.invalid .input {
+  border-color: var(--error);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+}
+
+/* Responsiveness fixes */
+@media (max-width: 600px) {
+  .row-content {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+  }
+  .label {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding-top: 0;
+  }
+  .form-content {
+    padding: 1.5rem;
+  }
+  .button-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .submit-reset {
+    flex-direction: column;
+  }
+}
